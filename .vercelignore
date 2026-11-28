@@ -1,0 +1,11 @@
+.git/
+.vercel/
+.vscode/
+.github/modernize/
+.env*
+application-local.properties
+target/
+tmp/
+output/
+graphify-out/
+**/.DS_Store
