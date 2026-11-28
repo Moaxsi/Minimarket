@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="js/tema.js?v=2"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" as="image" href="assets/img/portadasuper.jpg">
+    <title>Minimarket Karina - Acceso al Sistema</title>
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <link rel="stylesheet" href="assets/css/interfaz.css?v=9">
+<link rel="stylesheet" href="assets/css/karina.css"><link rel="stylesheet" href="assets/css/mostrador.css?v=glass-5"></head>
+<body class="cuerpo-login">
+
+    <div class="login-layout">
+
+        <aside class="login-bienvenida" aria-label="Minimarket Karina">
+            <div class="login-marca"><span class="firma-mercado">Karina<span>MINIMARKET</span></span><span class="login-etiqueta">Nuestro día empieza aquí</span></div>
+            <div class="login-editorial"><span class="folio">El espacio de nuestro equipo</span><h2>Un buen día.<br> Todo en su lugar.</h2><p>Tu tienda, tu equipo y cada venta.<br>Todo conectado en un mismo espacio.</p></div>
+            <div class="login-pie-bienvenida"><div><span class="login-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16v14H4z M8 7V5a4 4 0 0 1 8 0v2 M8 12h8"/></svg></span><strong>Atención en caja</strong><small>Ventas simples, clientes contentos.</small></div><div><span class="login-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h16 M6 16v-5 M12 16V4 M18 16V8"/></svg></span><strong>Control del negocio</strong><small>Todo lo que necesitas, a la vista.</small></div></div>
+        </aside>
+        <main class="columna-principal">
+
+            <header class="barra-superior">
+                <div class="marca-logo">
+                    <span class="login-acceso-label">Acceso al sistema</span>
+                </div>
+                <button type="button" class="boton-tema" onclick="cambiarTema(this)" aria-label="Cambiar modo de color" title="Cambiar modo de color">
+                    <svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+                    <svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                </button>
+            </header>
+
+            <div class="navegacion-retroceso">
+                <button type="button" class="btn-volver" id="btn-volver" onclick="irAlPaso(1)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Volver</span>
+                </button>
+            </div>
+
+            <section class="area-formulario">
+
+                <div class="tarjeta-modulo paso-activo" id="paso-1">
+                    <div class="cabecera-titulos">
+                        <p class="folio">Acceso del equipo</p><h1 class="titulo-sistema">Bienvenido de nuevo</h1>
+                        <p class="subtitulo-sistema">Selecciona tu cuenta para comenzar la jornada.</p>
+                    </div>
+
+                    <div class="caja-formulario-simple">
+                        <div class="selector-cuenta">
+                            <label for="cuenta-paso-1">Cuenta</label>
+                            <select id="cuenta-paso-1" disabled></select>
+                        </div>
+
+                        <p class="aviso-formulario" id="aviso-cuentas" role="status">Cargando cuentas&hellip;</p>
+                        <div class="bloque-accion">
+                            <button type="button" class="btn-continuar-accion" id="continuar-cuenta" onclick="irAlPaso(2)" disabled>Continuar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-modulo" id="paso-2">
+                    <div class="cabecera-titulos">
+                        <p class="folio">Acceso del equipo</p><h1 class="titulo-sistema">Ingresa tu PIN</h1>
+                        <p class="subtitulo-sistema">Verifica tu identidad para entrar.</p>
+                    </div>
+
+                    <div class="tarjeta-clave-contenedor">
+                        <div class="barra-clave-header">
+                            <svg class="icono-tarjeta" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                <line x1="2" y1="10" x2="22" y2="10"/>
+                            </svg>
+                            <h2>Usuario y clave</h2>
+                        </div>
+
+                        <div class="selector-cuenta">
+                            <label for="cuenta-paso-2">Cuenta</label>
+                            <select id="cuenta-paso-2" disabled></select>
+                        </div>
+
+                        <form id="formulario-login-pin" onsubmit="procesarIngreso(event)">
+                            <div class="campo-outline-clave">
+                                <label for="input-clave" class="etiqueta-clave">Clave de 4 dígitos</label>
+                                <input type="password" id="input-clave" class="input-pin-digitos" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder=" " required autocomplete="current-password" oninput="filtrarPin(this)">
+                            </div>
+
+                            <div class="enlace-olvido-bloque">
+                                <a href="#" class="enlace-olvido" onclick="mostrarAvisoOlvido(event)">Olvidé mi clave</a>
+                            </div>
+
+                            <p class="aviso-formulario" id="aviso-login" role="status"></p>
+                            <button type="submit" class="btn-continuar-accion" id="btn-submit-login">Continuar</button>
+                        </form>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="sello-acceso"><i aria-hidden="true"></i> Portal interno de Minimarket Karina</footer>
+        </main>
+
+    </div>
+
+    <script src="js/sesion.js?v=dueno-fechas-1"></script>
+    <script src="js/selectores.js?v=3"></script>
+    <script src="js/login.js?v=glass-3"></script>
+</body>
+</html>
