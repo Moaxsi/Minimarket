@@ -1,0 +1,10 @@
+.git
+.vercel
+.vscode
+target
+tmp
+output
+graphify-out
+**/.DS_Store
+.env*
+application-local.properties

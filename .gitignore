@@ -66,3 +66,7 @@ build/
 /output/
 /graphify-out/
 /.github/modernize/
+/.vercel/
+/.env*
+.vercel
+.env*

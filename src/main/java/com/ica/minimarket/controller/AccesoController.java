@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -36,7 +37,7 @@ public class AccesoController {
         }
     }
 
-    record Sesion(Integer idUsuario, long version) {
+    record Sesion(Integer idUsuario, long version) implements Serializable {
         Sesion(Usuario usuario) {
             this(usuario.getIdUsuario(), usuario.getVersionSesion());
         }

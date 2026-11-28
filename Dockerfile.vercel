@@ -1,0 +1,16 @@
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+RUN mvn --batch-mode -DskipTests package
+
+FROM eclipse-temurin:21-jre-noble
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends swi-prolog-nox \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY --from=build /build/target/minimarket-*.jar /app/minimarket.jar
+ENV SPRING_PROFILES_ACTIVE=vercel
+EXPOSE 8080
+USER 10001
+CMD ["java", "-jar", "/app/minimarket.jar"]
