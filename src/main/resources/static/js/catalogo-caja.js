@@ -31,7 +31,7 @@ async function cargarProductosPOS(enSegundoPlano = false) {
         if (enSegundoPlano && JSON.stringify(productos) === JSON.stringify(catalogoProductosPOS)) return;
         const productoActivo = document.activeElement.closest(".card-producto-pos")?.dataset.productoId;
         catalogoProductosPOS = productos;
-        filtrarProductosPOS();
+        filtrarProductosPOS(!enSegundoPlano);
         if (productoActivo) {
             const tarjeta = elemento("grilla-productos-cajero").querySelector(`[data-producto-id="${productoActivo}"]:enabled`);
             (tarjeta || elemento("buscador-pos")).focus({ preventScroll: true });
@@ -74,7 +74,7 @@ function filtrarCategoriaPOS(idCat, btn) {
     filtrarProductosPOS();
 }
 
-function filtrarProductosPOS() {
+function filtrarProductosPOS(animar = true) {
     // Busca por nombre o referencia dentro de la categoría.
     const texto = (elemento("buscador-pos")?.value || "").toLowerCase().trim();
 
@@ -89,24 +89,31 @@ function filtrarProductosPOS() {
         return coincideTexto && coincideCat;
     });
 
-    renderizarGrillaProductos(filtrados);
+    renderizarGrillaProductos(filtrados, animar);
 }
 
-function renderizarGrillaProductos(lista) {
+function renderizarGrillaProductos(lista, animar = false) {
     // Muestra el resultado de la búsqueda o el aviso de lista vacía.
     const grilla = elemento("grilla-productos-cajero");
     const contadorEl = elemento("contador-productos-pos");
     if (!grilla) return;
 
     if (contadorEl) contadorEl.innerText = `${lista.length} productos`;
-    grilla.innerHTML = "";
-
     if (lista.length === 0) {
         grilla.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--texto-secundario); padding: 40px;">No se encontraron productos disponibles.</div>`;
         return;
     }
 
-    for (const producto of lista) grilla.append(crearTarjetaCaja(producto));
+    const animarEntrada = animar && !movimientoReducido.matches;
+    const tarjetas = lista.map((producto, indice) => {
+        const tarjeta = crearTarjetaCaja(producto);
+        if (animarEntrada && indice < 8) {
+            tarjeta.classList.add("entrada-producto");
+            tarjeta.style.setProperty("--orden-entrada", indice);
+        }
+        return tarjeta;
+    });
+    grilla.replaceChildren(...tarjetas);
 }
 
 function crearTarjetaCaja(producto) {

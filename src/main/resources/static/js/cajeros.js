@@ -43,7 +43,7 @@ function renderizarTablaCajeros() {
                 <span class="inicial-equipo" aria-hidden="true">${escaparTexto(cajero.nombreCompleto[0].toUpperCase())}</span>
                 <span><strong>${escaparTexto(cajero.nombreCompleto)}</strong><small>@${escaparTexto(cajero.usuarioLogin)}</small></span>
             </td>
-            <td><span class="insignia-estado ${activo ? "activo" : "inactivo"}">${activo ? "Activo" : "Inactivo"}</span></td>
+            <td data-etiqueta="Estado"><span class="insignia-estado ${activo ? "activo" : "inactivo"}">${activo ? "Activo" : "Inactivo"}</span></td>
             <td>
                 <div class="grupo-botones-fila">
                     <button type="button" class="btn-accion-tabla btn-editar-fila">Cambiar PIN</button>

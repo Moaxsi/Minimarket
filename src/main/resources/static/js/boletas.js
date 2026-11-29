@@ -86,9 +86,9 @@ function abrirModalDetalle(idVenta) {
         const fila = document.createElement("tr");
         fila.innerHTML = `
             <td><strong>${escaparTexto(d.nombreProducto || d.nombre_producto)}</strong></td>
-            <td style="text-align: center;">${d.cantidad}</td>
-            <td style="text-align: right;">S/ ${parseFloat(d.precioUnitario || d.precio_unitario).toFixed(2)}</td>
-            <td style="text-align: right;"><strong>S/ ${parseFloat(d.subtotal).toFixed(2)}</strong></td>
+            <td data-etiqueta="Cantidad" style="text-align: center;">${d.cantidad}</td>
+            <td data-etiqueta="P. unitario" style="text-align: right;">S/ ${parseFloat(d.precioUnitario || d.precio_unitario).toFixed(2)}</td>
+            <td data-etiqueta="Subtotal" style="text-align: right;"><strong>S/ ${parseFloat(d.subtotal).toFixed(2)}</strong></td>
         `;
         tbody.appendChild(fila);
     });
@@ -150,7 +150,11 @@ async function procesarGuardadoEdicionBoleta(e) {
 function abrirModalEliminarBoleta(idVenta, nro) {
     // Pide confirmación antes de eliminar la boleta.
     idBoletaAEliminar = idVenta;
-    elemento("mensaje-eliminar-boleta").innerHTML = `¿Eliminar la boleta <strong>${escaparTexto(nro)}</strong>? Se repondrán las unidades en el inventario y se actualizarán los totales de ventas.`;
+    const boleta = historialBoletas.find(item => item.idVenta === idVenta);
+    const efecto = boleta?.estado === "Simulada"
+        ? "Se actualizarán los totales de ventas sin modificar el inventario."
+        : "Se repondrán las unidades en el inventario y se actualizarán los totales de ventas.";
+    elemento("mensaje-eliminar-boleta").innerHTML = `¿Eliminar la boleta <strong>${escaparTexto(nro)}</strong>? ${efecto}`;
     elemento("aviso-eliminar-boleta").textContent = "";
     elemento("btn-confirmar-eliminar-boleta").onclick = ejecutarEliminacionBoleta;
     elemento("modal-eliminar-boleta").classList.add("activa");
@@ -179,7 +183,9 @@ async function ejecutarEliminacionBoleta() {
             cerrarModalEliminarBoleta();
         } else {
             const datos = await resp.json().catch(() => ({}));
-            aviso.textContent = datos.error || "No se pudo eliminar la boleta. Vuelve a intentar.";
+            aviso.textContent = resp.status >= 500
+                ? "No se pudo eliminar la boleta. Vuelve a intentar; si continúa, revisa el registro del servidor."
+                : (datos.error || "No se pudo eliminar la boleta. Vuelve a intentar.");
         }
     } catch {
         aviso.textContent = "Se perdió la conexión. Vuelve a intentar para comprobar si se eliminó la boleta.";

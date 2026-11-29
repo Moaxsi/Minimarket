@@ -25,7 +25,10 @@ async function inicializarSelectoresLogin() {
                 selector.appendChild(opcion);
             }
             selector.disabled = false;
-            selector.addEventListener("change", () => seleccionarUsuario(Number(selector.value)));
+            selector.addEventListener("change", () => {
+                seleccionarUsuario(Number(selector.value));
+                if (usuarioSeleccionado) irAlPaso(2);
+            });
         }
         seleccionarUsuario(usuariosAcceso[0].idUsuario);
         mejorarSelectores();
@@ -52,7 +55,7 @@ function irAlPaso(numeroPaso) {
     elemento("paso-2").classList.toggle("paso-activo", numeroPaso === 2);
     elemento("btn-volver").classList.toggle("visible", numeroPaso === 2);
     if (numeroPaso === 2) {
-        elemento("input-clave").focus({ preventScroll: true });
+        elemento("input-clave").focus();
     } else {
         limpiarTodo();
         elemento("continuar-cuenta").focus();

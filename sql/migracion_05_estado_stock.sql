@@ -10,7 +10,10 @@ $$;
 CREATE OR REPLACE FUNCTION sincronizar_estado_producto()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    NEW.estado := estado_por_stock(NEW.stock);
+    -- El trigger no depende de permisos EXECUTE sobre otra función.
+    NEW.estado := CASE WHEN COALESCE(NEW.stock, 0) <= 0 THEN 'Agotado'
+                       WHEN NEW.stock <= 10 THEN 'Stock bajo'
+                       ELSE 'Disponible' END;
     RETURN NEW;
 END;
 $$;

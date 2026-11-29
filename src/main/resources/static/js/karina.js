@@ -10,7 +10,8 @@ function menuMovil(open) {
 fold.onclick = () => {
     const compact = root.classList.toggle('km-compact');
     fold.setAttribute('aria-expanded',String(!compact));
-    fold.setAttribute('aria-label',compact?'Expandir menú':'Contraer menú');
+    fold.title = compact ? 'Expandir menú' : 'Contraer menú';
+    fold.setAttribute('aria-label', fold.title);
 };
 mobile.onclick = () => menuMovil(!root.classList.contains('km-menu-open'));
 document.addEventListener('click', e => { if (!rail.contains(e.target) && !mobile.contains(e.target)) menuMovil(false); });
@@ -44,10 +45,16 @@ function ficha(){
     km('km-dots').replaceChildren(...resumen.map((_,i)=>{const d=document.createElement('i');d.classList.toggle('on',i===categoriaActual);return d;}));
     km('km-prev').disabled=km('km-next').disabled=resumen.length<2;
 }
+let giroCategoria;
 function avanzar(n){
     if(resumen.length<2)return;
     categoriaActual=(categoriaActual+n+resumen.length)%resumen.length; ficha();
-    if(!movimientoReducido.matches) km('km-card').animate([{transform:'translateX('+(-n*14)+'px) rotate('+(-n*2)+'deg)',opacity:.75},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});
+    giroCategoria?.cancel();
+    if (movimientoReducido.matches) return;
+    giroCategoria = km('km-card').animate([
+        { transform: `translateX(${n * 16}px) scale(.97)`, opacity: .64 },
+        { transform: 'none', opacity: 1 }
+    ], { duration: 380, easing: 'cubic-bezier(.2,.88,.24,1)' });
 }
 km('km-prev').onclick=()=>avanzar(-1);km('km-next').onclick=()=>avanzar(1);
 let touchX;km('km-card').onpointerdown=e=>{touchX=e.clientX;e.currentTarget.setPointerCapture(e.pointerId);};
@@ -83,6 +90,6 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 volverArriba.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: movimientoReducido.matches ? 'instant' : 'smooth' });
-    km('buscador-pos').focus({ preventScroll: true });
+    km('vista-caja').querySelector('h1').focus({ preventScroll: true });
 });
 window.addEventListener('hashchange', actualizarVolverArriba);

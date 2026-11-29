@@ -95,14 +95,12 @@ function mejorarSelectores() {
             }
         }
         function elegir(i) {
-            // Cambia la opción del formulario y devuelve el foco al botón.
             if (!select.options[i] || select.options[i].disabled) return;
             select.selectedIndex = i;
-            select.dispatchEvent(new Event('input', { bubbles: true }));
-            select.dispatchEvent(new Event('change', { bubbles: true }));
-            actualizar();
             cerrar();
             boton.focus({ preventScroll: true });
+            select.dispatchEvent(new Event('input', { bubbles: true }));
+            select.dispatchEvent(new Event('change', { bubbles: true }));
         }
         function abrir() {
             // Dibuja la lista y la coloca según el espacio disponible.

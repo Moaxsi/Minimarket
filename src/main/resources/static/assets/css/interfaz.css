@@ -582,21 +582,10 @@ html, body { background-color: var(--fondo); }
 }
 [data-theme="dark"] .indicador-modulo { background: var(--boton-verde); }
 
-.vista-modulo[data-entrada="avance"] { --entrada-x: 16px; }
-.vista-modulo[data-entrada="regreso"] { --entrada-x: -16px; }
-.vista-modulo[data-entrada="inicio"] { --entrada-y: 20px; }
-@media (max-width: 540px) {
-    .vista-modulo[data-entrada="avance"] { --entrada-x: 8px; }
-    .vista-modulo[data-entrada="regreso"] { --entrada-x: -8px; }
-}
-#espacio-admin > .vista-modulo:not([hidden]) > *,
 .page-caja .pantalla-cajero > :is(.barra-superior-cajero, .layout-tres-columnas) {
     animation: entrada-seccion 460ms var(--curva) backwards;
 }
-#espacio-admin > .vista-modulo[data-entrada="inicio"]:not([hidden]) > * { animation-duration: 540ms; }
-#espacio-admin > .vista-modulo:not([hidden]) > :nth-child(2),
 .page-caja .pantalla-cajero > .layout-tres-columnas { animation-delay: 55ms; }
-#espacio-admin > .vista-modulo:not([hidden]) > :nth-child(n+3) { animation-delay: 110ms; }
 .page-caja .pantalla-cajero { animation: none; }
 /* El tamaño anterior del canvas no debe ensanchar la tarjeta al volver a Ventas. */
 .cuerpo-admin .tarjeta-grafico-flotante { min-width: 0; }

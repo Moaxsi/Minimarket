@@ -10,6 +10,9 @@ const modulos = {
 };
 const ultimaCargaModulo = new Map();
 let moduloVisible = '';
+let entradaModulo;
+const ordenModulos = Object.keys(modulos);
+const navegacionLateral = window.matchMedia('(min-width: 801px)');
 const enlacesModulos = [...document.querySelectorAll('.pastilla-nav')];
 const indicadorModulo = document.createElement('span');
 indicadorModulo.className = 'indicador-modulo';
@@ -29,8 +32,9 @@ function marcarModulo(nombre, rectAnterior) {
             enlace.removeAttribute('aria-current');
         }
     }
-    if (!rectAnterior || movimientoReducido.matches || !indicadorModulo.animate) return;
+    if (!rectAnterior || !indicadorModulo.animate) return;
     const destino = indicadorModulo.getBoundingClientRect();
+    if (!rectAnterior.width || !rectAnterior.height || !destino.width || !destino.height) return;
     movimientoIndicador = indicadorModulo.animate([
         { transform: `translate(${rectAnterior.left - destino.left}px, ${rectAnterior.top - destino.top}px) scale(${rectAnterior.width / destino.width}, ${rectAnterior.height / destino.height})` },
         { transform: 'none' }
@@ -61,14 +65,23 @@ async function mostrarModulo() {
     const vista = document.getElementById('vista-' + nombre);
     const primeraVista = !moduloVisible;
     if (!primeraVista) window.scrollTo({ top: 0, behavior: 'instant' });
-    const rectAnterior = indicadorModulo.isConnected ? indicadorModulo.getBoundingClientRect() : null;
-    const orden = Object.keys(modulos);
-    const regreso = orden.indexOf(nombre) < orden.indexOf(moduloVisible);
-    vista.dataset.entrada = primeraVista ? 'inicio' : (regreso ? 'regreso' : 'avance');
+    const animar = administrador && !movimientoReducido.matches;
+    const rectAnterior = animar && navegacionLateral.matches && indicadorModulo.isConnected
+        ? indicadorModulo.getBoundingClientRect() : null;
+    const regreso = ordenModulos.indexOf(nombre) < ordenModulos.indexOf(moduloVisible);
+    entradaModulo?.cancel();
     document.querySelectorAll('.vista-modulo').forEach(panel => panel.hidden = panel !== vista);
     document.body.className = administrador ? 'cuerpo-admin ' + modulos[nombre].clase : 'cuerpo-pos page-caja';
     document.getElementById('espacio-admin').hidden = !administrador;
     if (administrador) marcarModulo(nombre, rectAnterior);
+    if (animar && vista.animate) {
+        const distancia = navegacionLateral.matches ? 46 : 28;
+        const origen = primeraVista ? 'translateY(18px)' : `translateX(${regreso ? -distancia : distancia}px)`;
+        entradaModulo = vista.animate([
+            { transform: origen, opacity: primeraVista ? .55 : .3 },
+            { transform: 'none', opacity: 1 }
+        ], { duration: primeraVista ? 350 : 420, easing: 'cubic-bezier(.2, .78, .2, 1)' });
+    }
     const titulo = vista.querySelector('h1');
     titulo.tabIndex = -1;
     titulo.classList.add('titulo-enfoque-modulo');

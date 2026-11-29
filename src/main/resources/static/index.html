@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<script src="js/tema.js?v=2"></script>
+<script src="js/tema.js?v=fondo-fijo-1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" as="image" href="assets/img/portadasuper.jpg">
 <title>Minimarket Karina</title>
@@ -10,21 +10,22 @@
 <link rel="stylesheet" href="assets/css/productos.css?v=inventory-table-3">
 <link rel="stylesheet" href="assets/css/estilos2.css?v=green-pos-5" id="estilo-caja" media="not all">
 <link rel="stylesheet" href="assets/css/caja.css?v=pos-motion-4" id="estilo-caja-detalle" media="not all">
-<link rel="stylesheet" href="assets/css/interfaz.css?v=9">
+<link rel="stylesheet" href="assets/css/interfaz.css?v=10">
 <link rel="stylesheet" href="assets/css/administracion.css?v=3">
 <script src="assets/vendor/chart.umd.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="assets/css/karina.css">
-<link rel="stylesheet" href="assets/css/mostrador.css?v=glass-5">
+<link rel="stylesheet" href="assets/css/mostrador.css?v=glass-9">
 </head>
 <body class="cuerpo-admin">
+<div class="fondo-mercado" aria-hidden="true"></div>
 <p id="estado-inicio" hidden role="status"></p>
 <div id="espacio-admin" class="pantalla-dashboard" hidden>
 <header id="km-sidebar" class="barra-superior-flotante anim-fade-up">
             <div class="seccion-marca">
-                <span class="km-logo" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l2-6h12l2 6 M4 10q2 4 4 0 2 4 4 0 2 4 4 0 2 4 4 0 M6 13v7h12v-7 M10 20v-5h4v5"/></svg></span><span class="km-brand">Karina<small>Minimarket</small></span><button class="km-fold" aria-label="Contraer menú" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M9 4v16 M16 9l-3 3 3 3"/></svg></button>
+                <span class="km-logo" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l2-6h12l2 6 M4 10q2 4 4 0 2 4 4 0 2 4 4 0 2 4 4 0 M6 13v7h12v-7 M10 20v-5h4v5"/></svg></span><span class="km-brand">Karina<small>Minimarket</small></span><button class="km-fold" aria-controls="modulos-admin" title="Contraer menú" aria-label="Contraer menú" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M9 4v16 M16 9l-3 3 3 3"/></svg></button>
             </div>
 
-            <nav class="pastillas-navegacion" aria-label="Módulos">
+            <nav id="modulos-admin" class="pastillas-navegacion" aria-label="Módulos">
                 <a href="#productos" class="pastilla-nav activa" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10"/></svg><span>Productos</span></a>
                 <a href="#ventas" class="pastilla-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18 M6 16v-4 M12 16V7 M18 16V3"/></svg><span>Ventas</span></a>
                 <a href="#boletas" class="pastilla-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h6"/></svg><span>Boletas</span></a>
@@ -75,7 +76,7 @@
             </div>
             </div>
         </header>
-<div class="km-tools"><span class="km-contexto"><span class="folio">Administración</span><span>Una vista clara de tu negocio</span></span><button class="km-mobile" aria-expanded="false" aria-controls="km-sidebar">Menú</button><button class="km-search" id="km-find"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M15 15l6 6"/></svg>Buscar en el minimarket <kbd>⌘ K</kbd></button></div>
+<div class="km-tools"><span class="km-contexto"><span class="folio">Administración</span><span>Una vista clara de tu negocio</span></span><button class="km-mobile" aria-expanded="false" aria-controls="modulos-admin">Menú</button><button class="km-search" id="km-find"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M15 15l6 6"/></svg>Buscar en el minimarket <kbd>⌘ K</kbd></button></div>
 <dialog id="km-command" class="dialogo-cuenta"><form method="dialog"><button class="km-close" aria-label="Cerrar">×</button></form><label for="km-query">Buscar un módulo</label><input type="search" id="km-query" autocomplete="off"><div id="km-matches"></div></dialog>
 <section id="vista-productos" class="vista-modulo" hidden>
 
@@ -147,7 +148,7 @@
         <main class="inventory-results">
             <div class="inventory-table-card">
                 <div class="inventory-table-scroll">
-                    <table class="inventory-table">
+                    <table class="inventory-table tabla-adaptable" role="table">
                         <thead>
                             <tr>
                                 <th scope="col">Producto</th>
@@ -295,7 +296,7 @@
         </section>
 
         <main class="contenedor-tarjeta-tabla anim-fade-up delay-3">
-            <table class="tabla-moderna">
+            <table class="tabla-moderna tabla-adaptable" role="table">
                 <thead>
                     <tr>
                         <th>Boleta</th><th>Emisión</th><th>Cliente</th><th>Pago</th><th>Total</th>
@@ -341,7 +342,7 @@
 
         <main class="contenedor-tarjeta-tabla anim-fade-up delay-3">
             <div class="titulo-lista-equipo"><h2>Equipo de caja</h2><p id="aviso-cajeros" role="status"></p></div>
-            <table class="tabla-moderna" aria-label="Equipo de caja">
+            <table class="tabla-moderna tabla-adaptable" role="table" aria-label="Equipo de caja">
                 <thead>
                     <tr>
                         <th>Cuenta</th>
@@ -399,7 +400,7 @@
  <button class="boton-secundario" type="submit">Filtrar</button><button type="button" class="control-boton-suave" onclick="limpiarHistorial('movimientos')">Limpiar</button>
  </form>
  <p id="estado-movimientos" class="control-estado" role="status" aria-live="polite"></p>
- <div class="control-tabla"><table><caption class="solo-lector">Movimientos de inventario, ordenados del más reciente al más antiguo</caption><thead><tr><th scope="col">Fecha y hora</th><th scope="col">Producto</th><th scope="col">Tipo</th><th scope="col">Unidades</th><th scope="col">Stock anterior</th><th scope="col">Stock nuevo</th><th scope="col">Responsable y motivo</th></tr></thead><tbody id="filas-movimientos"></tbody></table></div>
+ <div class="control-tabla"><table class="tabla-adaptable" role="table"><caption class="solo-lector">Movimientos de inventario, ordenados del más reciente al más antiguo</caption><thead><tr><th scope="col">Fecha y hora</th><th scope="col">Producto</th><th scope="col">Tipo</th><th scope="col">Unidades</th><th scope="col">Stock anterior</th><th scope="col">Stock nuevo</th><th scope="col">Responsable y motivo</th></tr></thead><tbody id="filas-movimientos"></tbody></table></div>
  <footer class="control-paginacion"><button type="button" class="control-boton-suave" id="anterior-movimientos">Anterior</button><span id="pagina-movimientos"></span><button type="button" class="control-boton-suave" id="siguiente-movimientos">Siguiente</button></footer>
  </div></section><section id="vista-auditoria" class="vista-modulo vista-control" hidden>
  <header class="control-cabecera"><div><span class="control-ceja">Control administrativo</span><h1>Auditoría</h1><p>Consulta quién realizó cada acción y conserva la historia del negocio.</p></div><span class="historial-sello">Historial de solo lectura</span></header>
@@ -412,7 +413,7 @@
  <button class="boton-secundario" type="submit">Filtrar</button><button type="button" class="control-boton-suave" onclick="limpiarHistorial('auditoria')">Limpiar</button>
  </form>
  <p id="estado-auditoria" class="control-estado" role="status" aria-live="polite"></p>
- <div class="control-tabla"><table><caption class="solo-lector">Auditoría, ordenados del más reciente al más antiguo</caption><thead><tr><th scope="col">Fecha y hora</th><th scope="col">Responsable</th><th scope="col">Acción</th><th scope="col">Módulo</th><th scope="col">Detalle</th></tr></thead><tbody id="filas-auditoria"></tbody></table></div>
+ <div class="control-tabla"><table class="tabla-adaptable" role="table"><caption class="solo-lector">Auditoría, ordenados del más reciente al más antiguo</caption><thead><tr><th scope="col">Fecha y hora</th><th scope="col">Responsable</th><th scope="col">Acción</th><th scope="col">Módulo</th><th scope="col">Detalle</th></tr></thead><tbody id="filas-auditoria"></tbody></table></div>
  <footer class="control-paginacion"><button type="button" class="control-boton-suave" id="anterior-auditoria">Anterior</button><span id="pagina-auditoria"></span><button type="button" class="control-boton-suave" id="siguiente-auditoria">Siguiente</button></footer>
  </div></section><section id="vista-permisos" class="vista-modulo vista-control" hidden>
 <header class="control-cabecera"><div><span class="control-ceja">Acceso y responsabilidades</span><h1>Permisos y cuentas</h1><p>Como dueño, crea cuentas y asigna las responsabilidades de tu equipo.</p></div><div class="control-acciones"><button type="button" class="control-boton-suave" onclick="cargarPermisos()">Actualizar</button><button type="button" class="boton-secundario" onclick="location.assign('register.html')">Crear cuenta</button></div></header>
@@ -443,27 +444,31 @@
                 
             </div>
 
+            <button type="button" class="volver-arriba" id="volver-arriba" hidden aria-label="Volver arriba del catálogo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 6-6 6 6 M12 6v14"/></svg><span>Volver arriba</span></button>
+
             <div class="navegacion-derecha">
                 <button type="button" class="boton-tema" onclick="cambiarTema(this)" aria-label="Cambiar modo de color" title="Cambiar modo de color">
                     <svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
                     <svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
                 </button>
-                <button type="button" class="usuario-pastilla-cajero" onclick="abrirConfiguracion(event)" aria-label="Configuración de usuario">
-                    <span class="avatar-cajero" id="avatar-cajero-header">P</span>
-                    <span class="datos-cajero-texto">
-                        <span class="nombre-cajero-header" id="nombre-cajero-header">Pedro</span>
-                        <span class="rol-cajero-header">Cajero</span>
-                    </span>
-                </button>
+                <div class="pos-cuenta">
+                    <button type="button" class="usuario-pastilla-cajero" onclick="abrirConfiguracion(event)" aria-label="Configuración de usuario">
+                        <span class="avatar-cajero" id="avatar-cajero-header">P</span>
+                        <span class="datos-cajero-texto">
+                            <span class="nombre-cajero-header" id="nombre-cajero-header">Pedro</span>
+                            <span class="rol-cajero-header">Cajero</span>
+                        </span>
+                    </button>
 
-                <button type="button" class="btn-cerrar-sesion-cajero" onclick="cerrarSesionCajero()" title="Cerrar sesión">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                        <polyline points="16 17 21 12 16 7"/>
-                        <line x1="21" y1="12" x2="9" y2="12"/>
-                    </svg>
-                    <span>Cerrar sesión</span>
-                </button>
+                    <button type="button" class="btn-cerrar-sesion-cajero" onclick="cerrarSesionCajero()" aria-label="Cerrar sesión" title="Cerrar sesión">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        <span>Cerrar sesión</span>
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -604,7 +609,6 @@
         <strong id="total-atajo-pedido">S/&nbsp;0.00</strong>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
     </button>
-    <button type="button" class="volver-arriba" id="volver-arriba" hidden aria-label="Volver arriba del catálogo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 6-6 6 6 M12 6v14"/></svg><span>Volver arriba</span></button>
     <p class="solo-lectores" id="estado-pedido" role="status"></p>
 
     <dialog class="dialogo-caja" id="dialogo-pedido" aria-labelledby="titulo-pedido"></dialog>
@@ -751,7 +755,7 @@
             <div class="info-cabecera-boleta-modal" id="datos-resumen-boleta-modal"></div>
 
             <div class="tabla-detalle-items-contenedor">
-                <table class="tabla-items-boleta">
+                <table class="tabla-items-boleta tabla-adaptable" role="table">
                     <thead>
                         <tr>
                             <th>Producto</th>
@@ -910,17 +914,17 @@
         </form>
     </dialog>
 <script src="js/sesion.js?v=stock-2"></script>
-<script src="js/selectores.js?v=3"></script>
+<script src="js/selectores.js?v=4"></script>
 <script src="js/productos.js?v=stock-2"></script>
 <script src="js/ventas.js?v=dueno-fechas-1"></script>
-<script src="js/cajeros.js"></script>
-<script src="js/boletas.js"></script>
+<script src="js/cajeros.js?v=fichas-1"></script>
+<script src="js/boletas.js?v=fichas-1"></script>
 <script src="js/dialogos-caja.js?v=glass-2"></script>
-<script src="js/catalogo-caja.js?v=stock-2"></script>
+<script src="js/catalogo-caja.js?v=glass-1"></script>
 <script src="js/pedido.js"></script>
 <script src="js/cobro.js"></script>
 <script src="js/administracion.js?v=dueno-fechas-1"></script>
-<script src="js/navegacion.js?v=stock-2"></script>
-<script src="js/karina.js?v=glass-2"></script>
+<script src="js/navegacion.js?v=transicion-1"></script>
+<script src="js/karina.js?v=glass-4"></script>
 </body>
 </html>

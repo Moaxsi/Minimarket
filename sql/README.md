@@ -28,6 +28,16 @@ La aplicación consulta las reglas de `src/main/resources/prolog/inventario.pl` 
 
 El equipo que ejecuta Spring Boot debe tener SWI-Prolog instalado y `swipl` disponible en el `PATH`. Si lo ejecutas fuera del `PATH`, define `MINIMARKET_PROLOG_EJECUTABLE` con la ruta al ejecutable. Si el motor no responde, la aplicación devuelve un error temporal y la transacción se revierte.
 
+## Reparar la devolución de stock en Supabase
+
+Si eliminar una boleta devuelve `permission denied for function estado_por_stock`, ejecuta `migracion_07_trigger_stock_sin_permisos_adicionales.sql` en el SQL Editor de Supabase. El trigger calcula la disponibilidad directamente, sin conceder permisos adicionales ni cambiar datos. La migración 05 también incluye esta corrección para instalaciones nuevas.
+
+## Simular 70 ventas del 22 al 28 de noviembre de 2026
+
+Después de publicar el código que reconoce el estado `Simulada`, ejecuta `simulacion_ventas_2026_11_22_a_28.sql`. Inserta 70 boletas simples y 108 detalles, con 41 pagos en efectivo y 29 por Yape. Requiere los productos del catálogo y un usuario activo. Usa los precios actuales y rechaza compras que superen S/25.
+
+Solo escribe en `ventas` y `detalle_ventas`; no modifica productos, stock, usuarios, movimientos ni auditoría. Marca las ventas con el estado `Simulada` para que eliminarlas desde el panel tampoco devuelva stock. Repetir el archivo omite las ventas simuladas que ya existen en sus mismas fechas y horas.
+
 ## Conexión de Spring Boot
 
 La configuración predeterminada apunta a `jdbc:postgresql://localhost:5432/minimarket` y al usuario `postgres`. Si PostgreSQL requiere contraseña, crea `application-local.properties` en la raíz del proyecto y coloca allí tu contraseña. Git ignora ese archivo.

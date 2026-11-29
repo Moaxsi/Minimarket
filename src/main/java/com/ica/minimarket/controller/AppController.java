@@ -309,6 +309,7 @@ public class AppController {
             map.put("clienteDocumento", v.getClienteDocumento() != null ? v.getClienteDocumento() : "");
             map.put("tipoComprobante", v.getTipoComprobante());
             map.put("metodoPago", v.getMetodoPago());
+            map.put("estado", v.getEstado());
             map.put("total", v.getTotal());
             map.put("fechaVenta", v.getFechaVenta() != null ? v.getFechaVenta().format(formatter) : "");
             map.put("detalles", detalleVentaRepo.findByIdVenta(v.getIdVenta()));
@@ -350,14 +351,16 @@ public class AppController {
     @DeleteMapping("/ventas/{id}")
     @Transactional
     public ResponseEntity<?> eliminarVenta(@PathVariable Integer id) {
-        if (ventaRepo.bloquearPorId(id).isEmpty()) return ResponseEntity.notFound().build();
+        Optional<Venta> venta = ventaRepo.bloquearPorId(id);
+        if (venta.isEmpty()) return ResponseEntity.notFound().build();
+        boolean afectaInventario = !"Simulada".equals(venta.get().getEstado());
 
         List<DetalleVenta> detalles = detalleVentaRepo.findByIdVenta(id);
         Map<Integer, Integer> cantidades = new TreeMap<>();
         for (DetalleVenta detalle : detalles) {
             cantidades.merge(detalle.getIdProducto(), detalle.getCantidad(), Integer::sum);
         }
-        if (!cantidades.isEmpty()) {
+        if (afectaInventario && !cantidades.isEmpty()) {
             for (Producto producto : productoRepo.bloquearProductos(cantidades.keySet())) {
                 int anterior = Objects.requireNonNullElse(producto.getStock(), 0);
                 long nuevo = (long) anterior + cantidades.get(producto.getIdProducto());
@@ -369,7 +372,9 @@ public class AppController {
         }
         detalleVentaRepo.deleteAll(detalles);
         ventaRepo.deleteById(id);
-        historial.registrar("ELIMINAR", "Venta", id, "Venta eliminada. Las existencias se devolvieron al inventario.");
+        historial.registrar("ELIMINAR", "Venta", id, afectaInventario
+                ? "Venta eliminada. Las existencias se devolvieron al inventario."
+                : "Venta simulada eliminada. No se modificó el inventario.");
         return ResponseEntity.ok(Map.of("success", true));
     }
 
