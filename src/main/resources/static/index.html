@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="assets/css/productos.css?v=inventory-table-3">
 <link rel="stylesheet" href="assets/css/estilos2.css?v=green-pos-5" id="estilo-caja" media="not all">
 <link rel="stylesheet" href="assets/css/caja.css?v=pos-motion-4" id="estilo-caja-detalle" media="not all">
-<link rel="stylesheet" href="assets/css/interfaz.css?v=10">
+<link rel="stylesheet" href="assets/css/interfaz.css?v=11">
 <link rel="stylesheet" href="assets/css/administracion.css?v=3">
 <script src="assets/vendor/chart.umd.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="assets/css/karina.css">
-<link rel="stylesheet" href="assets/css/mostrador.css?v=glass-9">
+<link rel="stylesheet" href="assets/css/mostrador.css?v=glass-10">
 </head>
 <body class="cuerpo-admin">
 <div class="fondo-mercado" aria-hidden="true"></div>
@@ -444,8 +444,6 @@
                 
             </div>
 
-            <button type="button" class="volver-arriba" id="volver-arriba" hidden aria-label="Volver arriba del catálogo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 6-6 6 6 M12 6v14"/></svg><span>Volver arriba</span></button>
-
             <div class="navegacion-derecha">
                 <button type="button" class="boton-tema" onclick="cambiarTema(this)" aria-label="Cambiar modo de color" title="Cambiar modo de color">
                     <svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
@@ -582,6 +580,9 @@
                         <input type="search" id="buscador-pos" placeholder="Nombre o código del producto" aria-label="Buscar producto" autocomplete="off" oninput="filtrarProductosPOS()">
                     </div>
                     <span class="contador-catalogo" id="contador-productos-pos">0 productos</span>
+                    <button type="button" class="volver-arriba" id="volver-arriba" hidden aria-label="Volver arriba del catálogo" title="Volver arriba">
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 6-6 6 6 M12 6v14"/></svg>
+                    </button>
                 </div>
 
                 <div class="pos-catalogo-cuerpo">

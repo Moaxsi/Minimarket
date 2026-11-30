@@ -582,7 +582,7 @@ html, body { background-color: var(--fondo); }
 }
 [data-theme="dark"] .indicador-modulo { background: var(--boton-verde); }
 
-.page-caja .pantalla-cajero > :is(.barra-superior-cajero, .layout-tres-columnas) {
+.page-caja .pantalla-cajero > .layout-tres-columnas {
     animation: entrada-seccion 460ms var(--curva) backwards;
 }
 .page-caja .pantalla-cajero > .layout-tres-columnas { animation-delay: 55ms; }
